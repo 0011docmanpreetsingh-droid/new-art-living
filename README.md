@@ -1,40 +1,35 @@
-# The New Art of Living — Real Website Package
+# The New Art of Living™ Financial Discovery Experience
 
-This is a deployable Next.js website for Vercel.
+Production-ready Next.js package.
 
 ## What is included
-- Exact first slide as full first screen
+- Exact first slide as the first full-screen page
 - Tap anywhere to begin
 - Floating luxury green/gold design
-- Welcome video page
-- Interactive financial discovery questions
-- Meet Your Guide section with your photo
-- Calendly popup connected to: https://calendly.com/0011docmanpreetsingh/30min
-- ElevenLabs AI voice route with browser voice fallback
+- Calendly connected: https://calendly.com/0011docmanpreetsingh/30min
+- ElevenLabs text-to-speech API route
+- Fallback browser voice if ElevenLabs is not configured
+- Guide page with your photo
+- Video asset included in `/public/intro.mp4`
+
+## Run locally
+```bash
+npm install
+cp .env.example .env.local
+# Add your ElevenLabs API key and Voice ID to .env.local
+npm run dev
+```
+Open: http://localhost:3000
 
 ## Deploy to Vercel
-1. Create a GitHub account.
-2. Create a new GitHub repository named `new-art-of-living`.
-3. Upload ALL files from this folder directly into the repository root.
-   You should see `package.json`, `app`, `public`, and `next.config.js` on the first GitHub page.
-4. Go to Vercel.com and sign in with GitHub.
-5. Click Add New Project.
-6. Import your `new-art-of-living` repository.
-7. Click Deploy.
+1. Upload this folder to GitHub.
+2. Go to Vercel → New Project → Import GitHub repo.
+3. Add Environment Variables:
+   - ELEVENLABS_API_KEY
+   - ELEVENLABS_VOICE_ID
+4. Deploy.
 
-## Add ElevenLabs voice
-In Vercel, open the project:
-Settings → Environment Variables
-
-Add:
-- ELEVENLABS_API_KEY = your ElevenLabs API key
-- ELEVENLABS_VOICE_ID = your selected ElevenLabs voice ID
-
-Then click Deployments → Redeploy.
-
-If you do not add ElevenLabs details, the site still works using browser voice fallback.
-
-## Common Vercel error: NOT_FOUND
-This usually means you uploaded the whole folder inside another folder.
-Correct: `package.json` must be visible at repository root.
-Wrong: repository only shows one folder and package.json is inside it.
+## ElevenLabs voice notes
+Choose a warm, premium Indian-English male voice in ElevenLabs.
+Use the Voice ID in your Vercel environment variables.
+The website will call `/api/tts` securely so your API key is not visible to visitors.
